@@ -44,6 +44,13 @@ test("public visitors cannot manage rooms, owner password can", async (t) => {
   const rooms = await read(await request("/api/rooms"));
   assert.equal(rooms.status, 401);
 
+  const forged = await read(
+    await request("/api/rooms", {
+      headers: { "x-cursor-identity": "not-a-real-identity" },
+    }),
+  );
+  assert.equal(forged.status, 401);
+
   const created = await read(
     await request("/api/rooms", {
       method: "POST",
