@@ -1,0 +1,14 @@
+node_modules/
+.next/
+data/
+.pglite/
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+coverage/
+.DS_Store

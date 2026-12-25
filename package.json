@@ -1,0 +1,22 @@
+{
+  "name": "xinghuan-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "星环中枢：人在中枢，多个助手沿星环签到、协作并交换情报",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning server.js",
+    "build": "next build && node scripts/migrate.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js"
+  },
+  "dependencies": {
+    "next": "^15.5.9",
+    "pg": "^8.16.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}

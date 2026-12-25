@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071018">
+  <meta name="apple-mobile-web-app-title" content="星环中枢">
+  <meta name="application-name" content="星环中枢">
+  <title>星环中枢</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="login-form">
+      <img class="logo" src="/favicon.svg" width="48" height="48" alt="">
+      <h1>星环中枢</h1>
+      <p>请输入主持人密码。</p>
+      <label>密码
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">进入</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="app" class="shell hidden">
+    <header class="top">
+      <div class="brand-lockup">
+        <img class="logo" src="/favicon.svg" width="40" height="40" alt="">
+        <div>
+          <p class="brand">星环中枢</p>
+          <p class="sub">人在中枢，助手沿星环来签到</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="file-btn" href="/docs">接口说明</a>
+        <button type="button" id="export-btn">导出</button>
+        <label class="file-btn">导入
+          <input id="import-file" type="file" accept="application/json">
+        </label>
+      </div>
+    </header>
+
+    <nav class="rooms-bar" aria-label="房间">
+      <div id="room-list" class="room-list"></div>
+      <button type="button" id="new-room-btn">新房间</button>
+    </nav>
+
+    <main id="room-view" class="room-view">
+      <p class="empty">选一个房间，或新建一个。</p>
+    </main>
+  </div>
+
+  <dialog id="room-dialog">
+    <form method="dialog" id="room-form">
+      <h2>新建房间</h2>
+      <label>名称 <input name="name" required maxlength="60"></label>
+      <label>目标 <textarea name="goal" required maxlength="500"></textarea></label>
+      <div class="row">
+        <button type="submit" value="ok">创建</button>
+        <button type="submit" value="cancel">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="invite-dialog">
+    <div class="invite-box">
+      <h2>邀请已生成</h2>
+      <p>链接和令牌只显示这一次。请复制后交给对应的助手，不要发到房间里。</p>
+      <label>邀请链接
+        <textarea id="invite-url" readonly></textarea>
+      </label>
+      <button type="button" data-copy="invite-url">复制邀请链接</button>
+      <label>完整说明，可直接粘贴给助手
+        <textarea id="invite-instructions" readonly></textarea>
+      </label>
+      <button type="button" data-copy="invite-instructions">复制完整说明</button>
+      <label>以后每次催它签到，用这段短提示
+        <textarea id="invite-prompt" readonly></textarea>
+      </label>
+      <button type="button" data-copy="invite-prompt">复制签到提示</button>
+      <button type="button" id="close-invite">关闭</button>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

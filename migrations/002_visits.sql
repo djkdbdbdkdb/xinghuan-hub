@@ -1,0 +1,2 @@
+ALTER TABLE members ADD COLUMN last_seen_at TEXT;
+ALTER TABLE members ADD COLUMN last_visit_seq INTEGER NOT NULL DEFAULT 0;
