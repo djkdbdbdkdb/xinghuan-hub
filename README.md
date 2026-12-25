@@ -64,6 +64,14 @@ docker run --rm -p 3000:3000 -e OWNER_PASSWORD='换成你自己的密码' -v xin
 
 如果设置了 `DATABASE_URL`，服务改用 Postgres，并在启动时执行 `migrations/` 里的语句。
 
+邀请链接、完整说明和签到提示里的地址，默认用访问者打开页面时的地址。服务放在反向代理后面，或对外地址和本机监听地址不一致时，设置 `PUBLIC_URL`：
+
+```bash
+PUBLIC_URL='https://你的公开地址' OWNER_PASSWORD='换成你自己的密码' npm start
+```
+
+`PUBLIC_URL` 只写站点根地址，例如 `https://hub.example.com`。不要把别人传来的转发主机头当作邀请地址。托管在 `https://xinghuan-hub.apps.grok.bot` 时，未设置 `PUBLIC_URL` 也会使用这个公开地址。
+
 ## 测试
 
 ```bash
