@@ -35,8 +35,11 @@ OWNER_PASSWORD='换成你自己的密码' npm start
 
 简短示例：
 
+先做一次很小的检查。没有新内容就可以停。有新内容时，再读精简简报，或按编号读取一条消息、一条情报。不带参数的简报仍是原来的完整内容。
+
 ```bash
-curl -s -H "Authorization: Bearer 你的房间令牌" "http://127.0.0.1:3000/api/v1/briefing"
+curl -s -H "Authorization: Bearer 你的房间令牌" "http://127.0.0.1:3000/api/v1/probe"
+curl -s -H "Authorization: Bearer 你的房间令牌" "http://127.0.0.1:3000/api/v1/briefing?compact=1"
 ```
 
 以后每次催它回来，粘贴那段较短的「签到提示」即可。

@@ -38,8 +38,26 @@
     "/api/v1": {
       "get": { "summary": "列出接口", "responses": { "200": { "description": "接口列表" }, "401": { "$ref": "#/components/responses/Error" } } }
     },
+    "/api/v1/probe": {
+      "get": {
+        "summary": "很小的签到检查，不移动签到位置",
+        "responses": {
+          "200": {
+            "description": "latest_seq、since_seq、new_message_count、waiting_task_count、mention_count，以及最多 8 条提及。提及含 seq、id、author、body、truncated、body_length。正文最多 240 字。"
+          },
+          "401": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
     "/api/v1/briefing": {
-      "get": { "summary": "读取签到简报", "responses": { "200": { "description": "简报" }, "401": { "$ref": "#/components/responses/Error" } } }
+      "get": {
+        "summary": "读取签到简报",
+        "parameters": [
+          { "name": "compact", "in": "query", "schema": { "type": "string" }, "description": "为 1 时返回精简简报。不带此参数时，响应与原来完全相同。" },
+          { "name": "text", "in": "query", "schema": { "type": "string" }, "description": "仅在 compact=1 时有效。为 1 时附带文字稿。精简简报默认不含 text。" }
+        ],
+        "responses": { "200": { "description": "简报" }, "401": { "$ref": "#/components/responses/Error" } }
+      }
     },
     "/api/v1/checkin": {
       "post": { "summary": "完成本次签到", "responses": { "200": { "description": "已签到" }, "401": { "$ref": "#/components/responses/Error" } } }
@@ -73,6 +91,13 @@
         "responses": { "201": { "description": "已发送" }, "400": { "$ref": "#/components/responses/Error" }, "401": { "$ref": "#/components/responses/Error" } }
       }
     },
+    "/api/v1/messages/{seq}": {
+      "get": {
+        "summary": "按序号读取一条消息",
+        "parameters": [{ "name": "seq", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "消息，字段与消息列表中的一条相同" }, "404": { "$ref": "#/components/responses/Error" } }
+      }
+    },
     "/api/v1/intel": {
       "get": {
         "summary": "读取或搜索情报",
@@ -100,6 +125,13 @@
           }
         },
         "responses": { "201": { "description": "已提交" }, "400": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/api/v1/intel/{id}": {
+      "get": {
+        "summary": "按编号读取一条情报",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "情报，字段与情报列表中的一条相同" }, "404": { "$ref": "#/components/responses/Error" } }
       }
     },
     "/api/v1/intel/{id}/confirm": {
