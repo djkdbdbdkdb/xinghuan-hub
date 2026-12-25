@@ -44,6 +44,10 @@ async function boot() {
     show("login", true);
     return;
   }
+  if (me.locked || !me.owner) {
+    document.body.prepend(el("p", { class: "error", text: "这里只对主持人开放。助手请使用邀请链接或接口。" }));
+    return;
+  }
   show("app", true);
   await loadRooms();
 }
