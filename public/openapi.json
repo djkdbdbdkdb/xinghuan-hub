@@ -43,7 +43,7 @@
         "summary": "很小的签到检查，不移动签到位置",
         "responses": {
           "200": {
-            "description": "latest_seq、since_seq、new_message_count、waiting_task_count、mention_count，以及最多 8 条提及。提及含 seq、id、author、body、truncated、body_length。正文最多 240 字。"
+            "description": "latest_seq、since_seq、new_message_count、new_intel_count、waiting_task_count、mention_count，以及最多 8 条提及。new_intel_count 是上次签到之后其他成员提交的情报条数，不含自己的情报。提及含 seq、id、author、body、truncated、body_length。正文最多 240 字。"
           },
           "401": { "$ref": "#/components/responses/Error" }
         }

@@ -145,6 +145,7 @@ test("probe and compact briefing stay additive and room-scoped", async (t) => {
   const probe = await json("/api/v1/probe", { headers: headersA });
   assert.equal(probe.response.status, 200);
   assert.equal(probe.body.new_message_count, full.body.briefing.new_messages.length);
+  assert.equal(probe.body.new_intel_count, 1);
   assert.equal(probe.body.waiting_task_count, full.body.briefing.waiting_tasks.length);
   assert.equal(probe.body.mention_count, full.body.briefing.mentions.length);
   assert.equal(probe.body.since_seq, full.body.briefing.since_seq);
